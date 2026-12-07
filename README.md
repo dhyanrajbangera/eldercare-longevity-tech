@@ -35,6 +35,8 @@ Population aging is increasing demand for accessible, coordinated care. In India
 
 A responsive care coordination assistant for organizing everyday routines and caregiver handoffs. It can turn a routine request into small, shareable next steps while keeping the older adult's preferences central.
 
+The prototype includes an editable daily rhythm, a checklist, browser-local demo care-circle entries, copyable handoff messages, an optional OpenAI-backed planner, and safety redirects for a small set of urgent or clinical phrases. See [the app guide](app/README.md) for setup, features, privacy limits, and safety scope.
+
 ### Run locally
 
 Requires Node.js 20 or later. The app has no package dependencies.

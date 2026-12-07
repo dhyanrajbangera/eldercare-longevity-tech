@@ -6,6 +6,64 @@ const generateButton = document.querySelector("#generateButton");
 const result = document.querySelector("#planResult");
 const charCount = document.querySelector("#charCount");
 const modeBadge = document.querySelector("#modeBadge");
+const routineDialog = document.querySelector("#routineDialog");
+const inviteDialog = document.querySelector("#inviteDialog");
+
+const routineDefaults = [
+  { title: "Ease into the day", detail: "Breakfast, a little movement, and time to get ready." },
+  { title: "A moment outside", detail: "A short walk or a few minutes in the garden." },
+  { title: "Wind down together", detail: "Share a meal, catch up, and settle in." },
+];
+const routineItems = [...document.querySelectorAll(".timeline-item")];
+const readLocal = (key, fallback) => {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+};
+const saveLocal = (key, value) => {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
+};
+
+document.querySelector("#todayLabel").textContent = new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric" }).format(new Date()).toUpperCase();
+const localDate = [new Date().getFullYear(), String(new Date().getMonth() + 1).padStart(2, "0"), String(new Date().getDate()).padStart(2, "0")].join("");
+const completionKey = `kinloop-completed-${localDate}`;
+
+function displayRoutine(items) {
+  items.forEach((item, index) => {
+    const row = routineItems[index];
+    row.querySelector(".timeline-copy strong").textContent = item.title;
+    row.querySelector(".timeline-copy p").textContent = item.detail;
+  });
+}
+
+let routine = readLocal("kinloop-routine-v1", routineDefaults);
+displayRoutine(routine);
+const completed = readLocal(completionKey, []);
+document.querySelectorAll(".check-button").forEach((button, index) => {
+  const isDone = completed.includes(index);
+  button.classList.toggle("done", isDone);
+  button.setAttribute("aria-pressed", String(isDone));
+});
+
+function displayPeople() {
+  const people = readLocal("kinloop-people-v1", []);
+  document.querySelectorAll(".added-person").forEach((item) => item.remove());
+  for (const person of people) {
+    const initials = person.name.trim().slice(0, 1).toUpperCase();
+    const row = document.createElement("div");
+    row.className = "person added-person";
+    const avatar = document.createElement("span");
+    avatar.className = "person-avatar avatar-added";
+    avatar.textContent = initials;
+    const details = document.createElement("span");
+    const name = document.createElement("strong");
+    name.textContent = person.name;
+    const role = document.createElement("small");
+    role.textContent = person.role;
+    details.append(name, role);
+    row.append(avatar, details);
+    document.querySelector("#inviteButton").before(row);
+  }
+}
+displayPeople();
 
 fetch("/api/status")
   .then((response) => response.json())
@@ -26,7 +84,51 @@ document.querySelectorAll(".check-button").forEach((button) => {
   button.addEventListener("click", () => {
     const done = button.classList.toggle("done");
     button.setAttribute("aria-pressed", String(done));
+    const current = new Set(readLocal(completionKey, []));
+    const index = [...document.querySelectorAll(".check-button")].indexOf(button);
+    if (done) current.add(index); else current.delete(index);
+    saveLocal(completionKey, [...current]);
   });
+});
+
+document.querySelector("#editRoutine").addEventListener("click", () => {
+  const editForm = document.querySelector("#routineEditForm");
+  ["morning", "afternoon", "evening"].forEach((key, index) => { editForm.elements[key].value = routine[index].title; });
+  routineDialog.showModal();
+});
+
+document.querySelector("#routineEditForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const formData = new FormData(event.currentTarget);
+  const descriptions = ["A gentle start, with time for breakfast and getting ready.", "A small activity or a quiet moment, whichever feels right.", "A relaxed evening at your own pace."];
+  routine = ["morning", "afternoon", "evening"].map((key, index) => ({ title: String(formData.get(key)).trim(), detail: descriptions[index] }));
+  saveLocal("kinloop-routine-v1", routine);
+  displayRoutine(routine);
+  routineDialog.close();
+});
+
+document.querySelector("#inviteButton").addEventListener("click", () => inviteDialog.showModal());
+document.querySelector("#inviteForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const formData = new FormData(event.currentTarget);
+  const name = String(formData.get("name")).trim();
+  if (!name) return;
+  const people = readLocal("kinloop-people-v1", []);
+  if (people.length >= 6) {
+    alert("This demo circle can include up to 6 additional people.");
+    return;
+  }
+  people.push({ name, role: String(formData.get("role")) });
+  saveLocal("kinloop-people-v1", people);
+  displayPeople();
+  event.currentTarget.reset();
+  inviteDialog.close();
+});
+
+document.querySelectorAll("[data-close-dialog]").forEach((button) => button.addEventListener("click", () => button.closest("dialog").close()));
+document.querySelector("#circleSwitcher").addEventListener("click", () => document.querySelector("#people").scrollIntoView({ behavior: "smooth" }));
+document.querySelector("#profileOptions").addEventListener("click", () => {
+  document.querySelector("#privacyDialog").showModal();
 });
 
 document.querySelector("#sampleButton").addEventListener("click", () => {
@@ -66,10 +168,23 @@ function renderPlan(plan, label) {
   const message = document.createElement("p");
   message.className = "plan-message";
   message.textContent = `A message to share: “${plan.message}”`;
+  const copyButton = document.createElement("button");
+  copyButton.className = "copy-message";
+  copyButton.type = "button";
+  copyButton.textContent = "Copy message";
+  copyButton.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(plan.message);
+      copyButton.textContent = "Copied";
+      window.setTimeout(() => { copyButton.textContent = "Copy message"; }, 1800);
+    } catch {
+      copyButton.textContent = "Select the message to copy";
+    }
+  });
   const professional = document.createElement("p");
   professional.className = "plan-question";
   professional.textContent = `For a care professional: ${plan.ask_a_professional}`;
-  result.append(tag, heading, summary, list, message, professional);
+  result.append(tag, heading, summary, list, message, copyButton, professional);
   result.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 

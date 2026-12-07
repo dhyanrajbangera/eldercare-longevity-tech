@@ -69,11 +69,36 @@ async function readJson(request) {
 }
 
 async function createPlan(body) {
-  if (!process.env.OPENAI_API_KEY) throw new Error("missing_key");
   const situation = String(body.situation || "").trim().slice(0, 1400);
   const goal = String(body.goal || "").trim().slice(0, 160);
   const people = String(body.people || "").trim().slice(0, 160);
   if (!situation || !goal) throw new Error("missing_fields");
+
+  if (/\b(chest pain|can't breathe|cannot breathe|trouble breathing|not breathing|stroke|face droop|sudden weakness|unconscious|won't wake|severe bleeding|overdose|suicid(?:e|al)|immediate danger)\b/i.test(situation)) {
+    return {
+      summary: "This may need urgent in-person help. A routine coordination plan should wait.",
+      steps: [
+        { title: "Contact urgent help now", detail: "Call your local emergency number or urgent care service. Do not wait for an AI response.", owner: "You or someone nearby" },
+        { title: "Stay with the person if safe", detail: "Follow instructions from emergency responders and share relevant details directly with them.", owner: "A trusted person nearby" },
+      ],
+      message: "Please contact emergency help now. I can stay with you while you call.",
+      ask_a_professional: "Follow the emergency professional's instructions.",
+    };
+  }
+
+  if (/\b(diagnos(?:e|is|ing)|symptoms?|medications?|medicine|prescription|dos(?:e|age)|side effects?|treatment|treating)\b/i.test(situation)) {
+    return {
+      summary: "This sounds like a health or medication question that needs guidance from a qualified professional.",
+      steps: [
+        { title: "Contact the care professional", detail: "Ask the treating clinician or pharmacist for advice specific to the person. Do not change medication based on this prototype.", owner: "You or the older adult" },
+        { title: "Write down the question", detail: "Note what you want to ask and bring the medication packaging or care instructions if the professional requests it.", owner: "A trusted care-circle member" },
+      ],
+      message: "Could we check this with your clinician or pharmacist before making any changes?",
+      ask_a_professional: "What should we do next, and when should we seek urgent help?",
+    };
+  }
+
+  if (!process.env.OPENAI_API_KEY) throw new Error("missing_key");
 
   const apiResponse = await fetch("https://api.openai.com/v1/responses", {
     method: "POST",
