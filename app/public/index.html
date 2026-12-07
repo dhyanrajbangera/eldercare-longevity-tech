@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f5ef">
+    <title>Kinloop — care, coordinated</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="Kinloop home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>kinloop</span>
+        </a>
+        <div class="workspace-label">YOUR CARE CIRCLE</div>
+        <button class="circle-card" type="button">
+          <span class="circle-avatar">M</span>
+          <span><strong>Sample circle</strong><small>3 people · private</small></span>
+          <span class="chevron" aria-hidden="true">⌄</span>
+        </button>
+        <nav class="nav-list">
+          <a class="nav-link active" href="#home"><span class="nav-icon">⌂</span> Today</a>
+          <a class="nav-link" href="#assistant"><span class="nav-icon">✳</span> Care assistant <span class="nav-pill">AI</span></a>
+          <a class="nav-link" href="#routine"><span class="nav-icon">▦</span> Routines</a>
+          <a class="nav-link" href="#people"><span class="nav-icon">♧</span> Care circle</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="help-card"><div class="help-spark">✳</div><strong>A little help, together.</strong><p>Make everyday care easier to share.</p><a href="#assistant">Meet your assistant <span aria-hidden="true">→</span></a></div>
+          <div class="profile"><span class="profile-avatar">M</span><span><strong>Maya R.</strong><small>Family organizer</small></span><button aria-label="Profile options" type="button">···</button></div>
+        </div>
+      </aside>
+
+      <main id="home" class="main-content">
+        <header class="topbar"><div class="crumb">Your care circle <span>/</span> <strong>Today</strong></div><div class="topbar-right"><span class="privacy-dot"></span><span>Private workspace</span><button class="icon-button" type="button" aria-label="Notifications">♧<i></i></button></div></header>
+
+        <section class="welcome-row">
+          <div><p class="eyebrow">MONDAY, A FRESH START</p><h1>Good morning, Maya <span class="wave">✳</span></h1><p class="subhead">A calmer day starts with knowing what matters.</p></div>
+          <button class="outline-button" type="button" id="sampleButton"><span>✦</span> Load sample day</button>
+        </section>
+
+        <section class="overview-grid" aria-label="Today's care overview">
+          <article class="overview-card card-sage"><div class="card-icon sage-icon">☀</div><div><span class="card-label">TODAY'S RHYTHM</span><strong>One step at a time</strong><small>Keep plans gentle and flexible</small></div><div class="sun-shape" aria-hidden="true">✳</div></article>
+          <article class="overview-card card-lavender"><div class="card-icon lavender-icon">♡</div><div><span class="card-label">CARE CIRCLE</span><strong>Small things, shared</strong><small>Everyone can pitch in</small></div><div class="people-dots" aria-hidden="true"><i>M</i><i>A</i><i>+</i></div></article>
+          <article class="overview-card card-peach"><div class="card-icon peach-icon">✦</div><div><span class="card-label">A GENTLE REMINDER</span><strong>Leave room for rest</strong><small>Wellbeing has its own pace</small></div><div class="heart-shape" aria-hidden="true">♡</div></article>
+        </section>
+
+        <section class="content-grid">
+          <div class="left-column">
+            <section class="panel routine-panel" id="routine">
+              <div class="panel-heading"><div><p class="eyebrow">A SIMPLE PLAN</p><h2>Today's rhythm</h2></div><button class="text-button" type="button" id="editRoutine">Edit routine <span>↗</span></button></div>
+              <div class="timeline" id="timeline">
+                <div class="timeline-item"><div class="time">Morning</div><div class="timeline-marker marker-sage"><span>☀</span></div><div class="timeline-copy"><strong>Ease into the day</strong><p>Breakfast, a little movement, and time to get ready.</p></div><button class="check-button" aria-label="Mark morning complete" type="button">✓</button></div>
+                <div class="timeline-item"><div class="time">Afternoon</div><div class="timeline-marker marker-lilac"><span>⌁</span></div><div class="timeline-copy"><strong>A moment outside</strong><p>A short walk or a few minutes in the garden.</p></div><button class="check-button" aria-label="Mark afternoon complete" type="button">✓</button></div>
+                <div class="timeline-item"><div class="time">Evening</div><div class="timeline-marker marker-peach"><span>☾</span></div><div class="timeline-copy"><strong>Wind down together</strong><p>Share a meal, catch up, and settle in.</p></div><button class="check-button" aria-label="Mark evening complete" type="button">✓</button></div>
+              </div>
+              <div class="routine-note"><span>✳</span><p>Plans are here to support your day. It's okay to change them.</p></div>
+            </section>
+
+            <section class="panel circle-panel" id="people">
+              <div class="panel-heading"><div><p class="eyebrow">HERE FOR EACH OTHER</p><h2>Your care circle</h2></div><button class="text-button" type="button">See all <span>→</span></button></div>
+              <div class="circle-people"><div class="person"><span class="person-avatar avatar-maya">M</span><span><strong>Maya</strong><small>Family organizer</small></span><span class="online-dot"></span></div><div class="person"><span class="person-avatar avatar-amit">A</span><span><strong>Amit</strong><small>Family</small></span><span class="online-dot muted"></span></div><button class="invite-person" type="button"><span>＋</span><span><strong>Invite someone</strong><small>Care works better together</small></span></button></div>
+            </section>
+          </div>
+
+          <section class="assistant-panel" id="assistant">
+            <div class="assistant-top"><div class="assistant-brand"><span class="assistant-mark">✳</span><span><strong>Your care assistant</strong><small>Thoughtful help, one step at a time</small></span></div><span class="ai-badge" id="modeBadge"><i></i> CHECKING AI</span></div>
+            <div class="assistant-intro"><h2>What would make today a little easier?</h2><p>Tell me what needs coordinating. I'll help turn it into small, shareable next steps.</p></div>
+            <form id="planForm">
+              <label class="field-label" for="situation">What's on your mind?</label>
+              <textarea id="situation" name="situation" maxlength="1400" placeholder="For example: Dad enjoys his afternoon walk, but the weather has been unpredictable. We'd like a flexible backup plan."></textarea>
+              <div class="field-meta"><span>Keep it about routines and coordination.</span><span id="charCount">0 / 1,400</span></div>
+              <div class="form-row"><div class="field-group"><label class="field-label" for="goal">What matters most?</label><select id="goal" name="goal"><option>Keep a routine flexible</option><option>Share tasks across family</option><option>Plan a friendly check-in</option><option>Prepare questions for a care professional</option></select></div><div class="field-group"><label class="field-label" for="peopleInput">Who's involved?</label><input id="peopleInput" name="people" maxlength="160" placeholder="e.g., me and my sibling"></div></div>
+              <div class="privacy-note"><span>♧</span><p>Please don't include names, contact details, diagnoses, medication details, or other sensitive health information. Your request is sent to the AI provider when AI is connected.</p></div>
+              <div class="form-actions"><button class="primary-button" type="submit" id="generateButton"><span>✳</span> Make a plan <span class="arrow">→</span></button><button class="sample-link" type="button" id="demoButton">Try a sample</button></div>
+            </form>
+            <div id="planResult" class="plan-result" hidden aria-live="polite"></div>
+            <div class="assistant-footer"><span>Kinloop supports coordination, not medical decisions.</span><span class="footer-shield">♢</span></div>
+          </section>
+        </section>
+        <footer class="page-footer"><span>Made for the moments that matter.</span><span>Concept prototype · Not a medical device or care service</span></footer>
+      </main>
+    </div>
+  </body>
+</html>
+
