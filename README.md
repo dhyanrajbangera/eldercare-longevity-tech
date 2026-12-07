@@ -31,9 +31,26 @@ Population aging is increasing demand for accessible, coordinated care. In India
 - What evidence and regulatory review would be needed for each clinical feature?
 - How can the service work across different budgets and care arrangements?
 
-## Status
+## Prototype: Kinloop
 
-Concept exploration. No clinical product or service is currently defined by this repository.
+A responsive care coordination assistant for organizing everyday routines and caregiver handoffs. It can turn a routine request into small, shareable next steps while keeping the older adult's preferences central.
+
+### Run locally
+
+Requires Node.js 20 or later. The app has no package dependencies.
+
+1. Copy `app/.env.example` to `app/.env`.
+2. Add your API key to `OPENAI_API_KEY` in `app/.env`. Choose an API model available to your account with `OPENAI_MODEL` if needed.
+3. From the `app` folder, run `npm start`.
+4. Open `http://127.0.0.1:3000`.
+
+Without an API key, the sample plan remains available in the dashboard. Real AI requests are sent from the local server to the OpenAI Responses API; the browser never receives the API key. Responses are requested with storage disabled. API use may incur charges through the configured API account.
+
+### Scope and privacy
+
+This is an early concept prototype, not a medical device, clinical service, or substitute for professional care. It supports routine planning only. It must not be used to diagnose, interpret symptoms, manage medications, or make treatment decisions. For possible emergencies, seek local emergency help or urgent professional care.
+
+Do not enter names, contact details, diagnoses, medication details, or other sensitive health information. The local app does not save plans, but request text is sent to the configured AI provider when you use live AI mode. Review the provider's applicable data controls before using any real personal information.
 
 ## Contributing
 
